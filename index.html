@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB COUTURE | القفطان المغربي الرفيع</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --royal-green: #0a3d2d; /* أخضر ملكي مغربي */
+            --gold: #C5A059;
+            --ivory: #fcfaf7;
+            --matte-black: #121212;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ivory);
+            color: var(--matte-black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-logo { font-family: 'Playfair Display', serif; }
+
+        /* --- شاشة التحميل (Preloader) --- */
+        #preloader {
+            position: fixed;
+            inset: 0; background: var(--matte-black);
+            z-index: 9999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .loader-logo { color: var(--gold); font-size: 2.5rem; letter-spacing: 5px; animation: fadePulse 2s infinite; }
+        @keyframes fadePulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        /* --- الهيدر (Header) --- */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition);
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+        }
+        header.scrolled { background: white; padding: 10px 5%; border-bottom: 1px solid #eee; }
+
+        .brand-logo { font-size: 1.8rem; font-weight: 700; color: var(--royal-green); text-decoration: none; }
+        
+        .nav-actions { display: flex; gap: 20px; align-items: center; }
+        .cart-btn { position: relative; cursor: pointer; font-size: 1.2rem; }
+        .cart-count { 
+            position: absolute; top: -10px; right: -10px; 
+            background: var(--gold); color: white; font-size: 0.7rem; 
+            width: 18px; height: 18px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- قسم البطولة (Hero Section) --- */
+        .hero {
+            height: 100vh; width: 100%; position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://romeocouture.com/wp-content/uploads/2023/04/SLIDE-1-ROMEO-COUTURE.jpg');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 20px; }
+        .btn-discover {
+            padding: 15px 40px; border: 1px solid white; background: transparent;
+            color: white; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: 0.3s; text-decoration: none;
+        }
+        .btn-discover:hover { background: white; color: var(--matte-black); }
+
+        /* --- الشبكة البرمجية للمنتجات (Product Grid) --- */
+        .section-padding { padding: 100px 8%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+        .product-card { background: white; overflow: hidden; position: relative; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-img { width: 100%; height: 500px; object-fit: cover; }
+        
+        .product-info { padding: 20px; text-align: center; }
+        .price { color: var(--gold); font-weight: 700; margin: 10px 0; font-size: 1.2rem; }
+        .btn-add { 
+            width: 100%; padding: 12px; background: var(--royal-green); 
+            color: white; border: none; cursor: pointer; transition: 0.3s; 
+        }
+        .btn-add:hover { background: var(--gold); }
+
+        /* --- سلة المشتريات (Cart Panel) --- */
+        #cart-panel {
+            position: fixed; left: -400px; top: 0; width: 400px; height: 100%;
+            background: white; z-index: 2000; transition: var(--transition);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1); padding: 40px;
+        }
+        #cart-panel.active { left: 0; }
+        .cart-items-list { margin-top: 30px; max-height: 60vh; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; }
+
+        /* --- فوتر (Footer) --- */
+        footer { background: var(--matte-black); color: white; padding: 60px 8%; text-align: center; }
+        .mohammedia-tag { color: var(--gold); margin-bottom: 20px; display: block; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            #cart-panel { width: 100%; left: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo">AB COUTURE</div>
+    </div>
+
+    <header id="main-header">
+        <div class="nav-actions">
+            <div class="cart-btn" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+        <a href="#" class="brand-logo">AB COUTURE</a>
+        <div style="width: 50px;"></div> </header>
+
+    <div id="cart-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>سلة المشتريات</h3>
+            <i class="fa-solid fa-xmark" onclick="toggleCart()" style="cursor:pointer"></i>
+        </div>
+        <div class="cart-items-list" id="cart-items">
+            </div>
+        <div style="margin-top:30px; border-top: 2px solid var(--gold); pt: 20px;">
+            <h4>المجموع: <span id="total-price">0</span> DH</h4>
+            <button class="btn-add" style="margin-top:20px" onclick="alert('جاري الانتقال لصفحة الدفع الآمن...')">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="zoom-out">
+            <p style="letter-spacing: 5px; margin-bottom: 10px;">HAUTE COUTURE MAROCAINE</p>
+            <h1>فخامة القفطان المغربي</h1>
+            <a href="#collection" class="btn-discover">اكتشف المجموعة</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="collection">
+        <h2 style="text-align:center; margin-bottom:60px; font-size: 2.5rem;">المجموعة الملكية</h2>
+        <div class="grid">
+            <div class="product-card" data-aos="fade-up">
+                <img src="https://romeocouture.com/wp-content/uploads/2023/04/PROD-1.jpg" class="product-img">
+                <div class="product-info">
+                    <h3>قفطان "سلطانة" الرفيع</h3>
+                    <p class="price">7,500 DH</p>
+                    <button class="btn-add" onclick="addToCart('قفطان سلطانة', 7500)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://romeocouture.com/wp-content/uploads/2023/04/PROD-2.jpg" class="product-img">
+                <div class="product-info">
+                    <h3>تكشيطة "جوهرة" ملكية</h3>
+                    <p class="price">9,200 DH</p>
+                    <button class="btn-add" onclick="addToCart('تكشيطة جوهرة', 9200)">إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://romeocouture.com/wp-content/uploads/2023/04/PROD-3.jpg" class="product-img">
+                <div class="product-info">
+                    <h3>جلابة عصرية مطرزة</h3>
+                    <p class="price">1,800 DH</p>
+                    <button class="btn-add" onclick="addToCart('جلابة عصرية', 1800)">إضافة للسلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="mohammedia-tag">متجرنا الرئيسي بالمحمدية، المغرب</span>
+        <h2 style="margin-bottom: 20px;">AB COUTURE</h2>
+        <p>الأصالة في كل غرزة، والرقي في كل تفصيلة.</p>
+        <div style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+            © 2026 AB COUTURE. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // إخفاء شاشة التحميل
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1500);
+        };
+
+        // تغيير ستايل الهيدر عند السكرول
+        window.onscroll = () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        };
+
+        // منطق السلة
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateUI();
+            
+            // تنبيه بسيط
+            const btn = event.target;
+            btn.innerHTML = "تمت الإضافة ✓";
+            setTimeout(() => btn.innerHTML = "إضافة للسلة", 1000);
+        }
+
+        function updateUI() {
+            const list = document.getElementById('cart-items');
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('total-price').innerText = total.toLocaleString();
+            
+            list.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>${item.price} DH</span>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
